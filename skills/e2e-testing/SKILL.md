@@ -13,6 +13,15 @@ date_added: "2026-02-27"
 
 Specialized workflow for end-to-end testing using Playwright including browser automation, visual regression testing, cross-browser testing, and CI/CD integration.
 
+> **Note on referenced skills:** the actionable copy-paste prompts below use the
+> skills bundled in this collection — `playwright-skill`, `e2e-testing-patterns`,
+> and `ui-visual-validator`. Some "Skills to Invoke" bullets and "Related Workflow
+> Bundles" also name skills from the broader source collection that are **not
+> bundled in Cubey** (`test-automator`, `webapp-testing`, `browser-automation`,
+> `github-actions-templates`, `cicd-automation-workflow-automate`, `testing-qa`,
+> `development`, `web-performance-optimization`). Treat those as optional external
+> references — everything the workflow needs is covered by the bundled skills.
+
 ## When to Use This Workflow
 
 Use this workflow when:
@@ -93,7 +102,7 @@ Use @playwright-skill to write E2E test scripts
 
 #### Copy-Paste Prompts
 ```
-Use @browser-automation to automate browser interactions
+Use @playwright-skill to automate browser interactions
 ```
 
 ### Phase 5: Visual Regression
@@ -147,7 +156,7 @@ Use @playwright-skill to run cross-browser tests
 
 #### Copy-Paste Prompts
 ```
-Use @github-actions-templates to integrate E2E tests with CI
+Use @playwright-skill to generate the Playwright CLI commands, then add a GitHub Actions workflow that runs the E2E suite in CI
 ```
 
 ## Quality Gates

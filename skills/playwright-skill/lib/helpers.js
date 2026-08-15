@@ -366,7 +366,13 @@ async function createContext(browser, options = {}) {
     ...(Object.keys(mergedHeaders).length > 0 && { extraHTTPHeaders: mergedHeaders })
   };
 
-  return await browser.newContext({ ...defaultOptions, ...options });
+  return await browser.newContext({
+    ...defaultOptions,
+    ...options,
+    // Re-apply the env-merged headers last so caller-supplied `options`
+    // can't silently drop the environment headers merged above.
+    ...(Object.keys(mergedHeaders).length > 0 && { extraHTTPHeaders: mergedHeaders })
+  });
 }
 
 /**

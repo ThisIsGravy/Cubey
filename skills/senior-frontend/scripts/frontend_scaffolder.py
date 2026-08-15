@@ -627,9 +627,14 @@ def get_config_templates(name: str, template: str, features: List[str]) -> Dict[
             "devDependencies": {
                 "@types/react": "^18.2.0",
                 "@types/react-dom": "^18.2.0",
+                "@typescript-eslint/eslint-plugin": "^6.0.0",
+                "@typescript-eslint/parser": "^6.0.0",
                 "@vitejs/plugin-react": "^4.0.0",
                 "autoprefixer": "^10.0.0",
                 "eslint": "^8.0.0",
+                "eslint-config-prettier": "^9.0.0",
+                "eslint-plugin-react-hooks": "^4.6.0",
+                "eslint-plugin-react-refresh": "^0.4.0",
                 "postcss": "^8.0.0",
                 "prettier": "^3.0.0",
                 "tailwindcss": "^3.4.0",
@@ -768,13 +773,29 @@ export default defineConfig({
   },
 });
 ''',
-        ".eslintrc.json": '''{
+        ".eslintrc.json": ('''{
   "extends": ["next/core-web-vitals", "prettier"],
   "rules": {
     "react/no-unescaped-entities": "off"
   }
 }
-''',
+''' if template == "nextjs" else '''{
+  "root": true,
+  "env": { "browser": true, "es2021": true },
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": { "ecmaVersion": "latest", "sourceType": "module" },
+  "plugins": ["@typescript-eslint", "react-hooks", "react-refresh"],
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:react-hooks/recommended",
+    "prettier"
+  ],
+  "rules": {
+    "react-refresh/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
+'''),
         ".prettierrc": '''{
   "semi": true,
   "singleQuote": true,

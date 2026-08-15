@@ -145,6 +145,29 @@ accessibility, UI review, and frontend testing**. We deliberately left out:
 
 Frontmatter was normalised where needed so every `SKILL.md` parses as valid YAML.
 
+### Local modifications
+
+A few skills carried pre-existing defects or references that don't resolve inside
+this curated subset. These were patched for correctness and self-consistency (the
+skills otherwise remain their authors' work):
+
+- **Dangling references removed** — `react-state-management`, `kpi-dashboard-design`,
+  `ui-ux-designer`, and `ui-visual-validator` pointed at a
+  `resources/implementation-playbook.md` that never existed upstream; the broken
+  directive was removed.
+- **`e2e-testing`** — its workflow prompts referenced skills not bundled here
+  (`browser-automation`, `github-actions-templates`, …); the actionable prompts now
+  use the bundled `playwright-skill` / `e2e-testing-patterns`, and a note lists the
+  optional external references.
+- **`senior-frontend`** helper scripts — the component generator now exports the
+  `*Props` interface it re-exports and emits a correct barrel for hooks; the
+  scaffolder emits a Vite-compatible ESLint config (instead of `next/core-web-vitals`)
+  for the React/Vite template, with matching devDependencies.
+- **`api-design-principles`** — the REST template's 404 handler returned `details`
+  in a shape its own `ErrorResponse` model rejected (500 instead of 404); fixed.
+- **`playwright-skill`** — `createContext` no longer drops env-injected HTTP headers
+  when a caller passes their own `extraHTTPHeaders`.
+
 ## Attribution
 
 Cubey is a curation, not an original authoring effort. The skills here remain the

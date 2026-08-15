@@ -25,7 +25,7 @@ TEMPLATES = {
 import {{ useState }} from 'react';
 import {{ cn }} from '@/lib/utils';
 
-interface {name}Props {{
+export interface {name}Props {{
   className?: string;
   children?: React.ReactNode;
 }}
@@ -41,7 +41,7 @@ export function {name}({{ className, children }}: {name}Props) {{
 
     "server": '''import {{ cn }} from '@/lib/utils';
 
-interface {name}Props {{
+export interface {name}Props {{
   className?: string;
   children?: React.ReactNode;
 }}
@@ -57,11 +57,11 @@ export async function {name}({{ className, children }}: {name}Props) {{
 
     "hook": '''import {{ useState, useEffect, useCallback }} from 'react';
 
-interface Use{name}Options {{
+export interface Use{name}Options {{
   // Add options here
 }}
 
-interface Use{name}Return {{
+export interface Use{name}Return {{
   // Add return type here
   isLoading: boolean;
   error: Error | null;
@@ -136,6 +136,10 @@ export const WithCustomClass: Story = {{
     "index": '''export {{ {name} }} from './{name}';
 export type {{ {name}Props }} from './{name}';
 ''',
+
+    "index_hook": '''export {{ use{name} }} from './use{name}';
+export type {{ Use{name}Options, Use{name}Return }} from './use{name}';
+''',
 }
 
 
@@ -209,7 +213,8 @@ def generate_component(
     # Generate index file
     if with_index and not flat:
         index_file = component_dir / "index.ts"
-        index_content = TEMPLATES["index"].format(name=pascal_name)
+        index_key = "index_hook" if component_type == "hook" else "index"
+        index_content = TEMPLATES[index_key].format(name=pascal_name)
         index_file.write_text(index_content)
         files_created.append(str(index_file))
 
