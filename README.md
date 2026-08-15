@@ -1,4 +1,4 @@
-# Cubey
+# Cube Skills
 
 A curated collection of **Claude Code / AI agent skills** focused on one thing:
 building **high-quality, well-designed frontends and the tooling around them**.
@@ -122,7 +122,7 @@ and tell the AI to read and follow it.
 ## Repository layout
 
 ```
-Cubey/
+cube-skills/
 ├── README.md
 ├── LICENSE
 └── skills/
@@ -170,7 +170,7 @@ skills otherwise remain their authors' work):
 
 ## Attribution
 
-Cubey is a curation, not an original authoring effort. The skills here remain the
+Cube Skills is a curation, not an original authoring effort. The skills here remain the
 work of their original authors, sourced from these open collections:
 
 - **[taste-skill](https://github.com/ThisIsGravy/taste-skill)** — by
